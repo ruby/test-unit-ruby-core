@@ -64,11 +64,11 @@ module EnvUtil
       @original_verbose = $VERBOSE
       @original_warning =
         if defined?(Warning.categories)
-          Warning.categories.to_h {|i| [i, Warning[i]]}
+          Warning.categories.to_h {|i| [i, Warning[i]]}.freeze
         elsif defined?(Warning.[]) # 2.7+
           %i[deprecated experimental performance].to_h do |i|
             [i, begin Warning[i]; rescue ArgumentError; end]
-          end.compact
+          end.compact.freeze
         end
     end
   end
