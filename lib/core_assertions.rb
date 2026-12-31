@@ -106,6 +106,7 @@ module Test
           EnvUtil.failure_description(status, now, message, out)
         end
       end
+      Ractor.make_shareable(FailDesc) if defined?(Ractor.make_shareable)
 
       def assert_in_out_err(args, test_stdin = "", test_stdout = [], test_stderr = [], message = nil,
                             success: nil, failed: nil, gems: false, **opt)

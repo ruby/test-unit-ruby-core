@@ -36,10 +36,11 @@ module EnvUtil
   end
   module_function :rubybin
 
-  LANG_ENVS = %w"LANG LC_ALL LC_CTYPE"
+  LANG_ENVS = %w"LANG LC_ALL LC_CTYPE".freeze
 
   DEFAULT_SIGNALS = Signal.list
   DEFAULT_SIGNALS.delete("TERM") if /mswin|mingw/ =~ RUBY_PLATFORM
+  DEFAULT_SIGNALS.freeze
 
   RUBYLIB = ENV["RUBYLIB"]
 
