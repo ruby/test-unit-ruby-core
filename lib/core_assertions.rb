@@ -943,10 +943,8 @@ eom
 
       def assert_warning(pat, msg = nil)
         result = nil
-        stderr = EnvUtil.with_default_internal(of: pat) {
-          EnvUtil.verbose_warning {
-            result = yield
-          }
+        stderr = EnvUtil.verbose_warning {
+          result = yield
         }
         msg = message(msg) {diff pat, stderr}
         assert(pat === stderr, msg)
